@@ -703,12 +703,12 @@ export default function Dashboard() {
 
   const selectReturnOrder = (order) => {
     const initialLines = {}
-    ;(order.products || []).forEach((product) => {
-      initialLines[productCode(product)] = {
-        selected: false,
-        qty: Math.min(1, Math.max(0, Number(product.ordd_qnty) || 0)),
-      }
-    })
+      ; (order.products || []).forEach((product) => {
+        initialLines[productCode(product)] = {
+          selected: false,
+          qty: Math.min(1, Math.max(0, Number(product.ordd_qnty) || 0)),
+        }
+      })
     setSelectedReturnOrder(order)
     setReturnLines(initialLines)
     setReturnSuccess('')
@@ -773,12 +773,12 @@ export default function Dashboard() {
           const line = selectedLines.find((item) => String(item.product_code) === code)
           return line
             ? {
-                ...product,
-                return_details_id: `${response?.data?.grv_id || Date.now()}_${code}`,
-                rtdd_qnty: Number(line.qty),
-                rtdd_uprc: productPrice(product),
-                rtdd_amnt: Number(line.qty) * Number(productPrice(product)),
-              }
+              ...product,
+              return_details_id: `${response?.data?.grv_id || Date.now()}_${code}`,
+              rtdd_qnty: Number(line.qty),
+              rtdd_uprc: productPrice(product),
+              rtdd_amnt: Number(line.qty) * Number(productPrice(product)),
+            }
             : null
         })
         .filter(Boolean)
@@ -927,8 +927,8 @@ export default function Dashboard() {
     const maxLeft = Math.max(0, row.scrollWidth - row.clientWidth)
     setRowScrollState((current) => {
       const next = {
-        atStart: row.scrollLeft <= 2,
-        atEnd: row.scrollLeft >= maxLeft - 2,
+        atStart: row.scrollLeft <= 15,
+        atEnd: row.scrollLeft >= maxLeft - 15,
       }
       const previous = current[rowKey]
       if (previous?.atStart === next.atStart && previous?.atEnd === next.atEnd) {
@@ -1094,6 +1094,7 @@ export default function Dashboard() {
         </aside>
 
         <main className="main">
+          {/*================================ Header section ===================================== */}
           <header className={`topbar ${activePage !== 'home' ? 'detail-topbar' : ''}`}>
             {activePage === 'home' ? (
               <>
@@ -1224,7 +1225,7 @@ export default function Dashboard() {
                 {subCategories.length > 0 ? (
                   <section className="sub-category-row">
                     {subCategories.map((item) => (
-                  <button className="sub-category-card" key={item.id} onClick={() => openSubCategory(item)}>
+                      <button className="sub-category-card" key={item.id} onClick={() => openSubCategory(item)}>
                         <ImageWithFallback src={itemImage(item)} alt={item.sub_category_name} className="sub-category-image" />
                         {/*<span>{item.sub_category_name}</span>*/}
                       </button>
@@ -1280,7 +1281,7 @@ export default function Dashboard() {
                     const key = cartKey(product)
                     return (
                       <div className="checkout-item" key={key}>
-                      <div className="checkout-image">
+                        <div className="checkout-image">
                           <ImageWithFallback src={itemImage(product)} alt={productName(product)} loading="eager" />
                         </div>
                         <div className="checkout-info">
@@ -1671,11 +1672,11 @@ function ReturnPage({
       const line = returnLines[code] || {}
       return line.selected && Number(line.qty) > 0
         ? {
-            product,
-            code,
-            qty: Number(line.qty),
-            error: errorByCode[code],
-          }
+          product,
+          code,
+          qty: Number(line.qty),
+          error: errorByCode[code],
+        }
         : null
     })
     .filter(Boolean)
